@@ -3,11 +3,17 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUp, MessageCircle } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { TAPCARD_WA, waLink } from '@/lib/site';
 
 export default function WhatsAppButton() {
   const [showTop, setShowTop] = useState(false);
   // Product pages have their own mobile action bar.
-  const productPage = /^\/products\/[^/]+\/[^/]+\/[^/]+$/.test(usePathname());
+  const pathname = usePathname();
+  const productPage = /^\/products\/[^/]+\/[^/]+\/[^/]+$/.test(pathname);
+  // TapCard chats go to the TapCard number; everything else to Rapid Corp.
+  const href = pathname.startsWith('/tapcard')
+    ? waLink('Hello, I want to know about TapCard review cards.', TAPCARD_WA)
+    : waLink('Hello Rapid Corp, I would like to discuss an IT or security project.');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,7 +43,7 @@ export default function WhatsAppButton() {
 
       {/* WhatsApp Floating Button */}
       <a
-        href="https://wa.me/919828519299?text=Hello%20Rapid%20Corp%2C%20I%20would%20like%20to%20discuss%20an%20IT%20or%20security%20project."
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Rapid Corp on WhatsApp"

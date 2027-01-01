@@ -259,6 +259,17 @@ export default function Navbar() {
           </div>
 
           <Link
+            href="/tapcard"
+            className={`px-1.5 lg:px-3.5 py-2 rounded-md text-xs lg:text-sm font-semibold transition-colors ${
+              pathname === '/tapcard'
+                ? 'text-primary bg-primary-soft'
+                : 'text-ink/80 hover:text-primary hover:bg-surface-soft'
+            }`}
+          >
+            TapCard
+          </Link>
+
+          <Link
             href="/about"
             className={`px-1.5 lg:px-3.5 py-2 rounded-md text-xs lg:text-sm font-semibold transition-colors ${
               pathname === '/about'
@@ -368,6 +379,16 @@ export default function Navbar() {
             }`}
           >
             Products
+          </Link>
+
+          <Link
+            href="/tapcard"
+            onClick={() => setIsOpen(false)}
+            className={`block px-3.5 py-2.5 rounded-md text-base font-semibold ${
+              pathname === '/tapcard' ? 'text-primary bg-primary-soft' : 'text-ink hover:bg-surface-soft'
+            }`}
+          >
+            TapCard
           </Link>
 
           <Link
