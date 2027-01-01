@@ -23,6 +23,7 @@ export default function Footer() {
     { label: 'About Us', href: '/about' },
     { label: 'All Services', href: '/services' },
     { label: 'Products & Prices', href: '/products' },
+    { label: 'TapCard Review Cards', href: '/tapcard' },
     { label: 'Industries Served', href: '/industries' },
     { label: 'Contact Us', href: '/contact' },
   ];

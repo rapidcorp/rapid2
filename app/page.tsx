@@ -361,6 +361,28 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* TapCard product */}
+      <section className="py-14 bg-white border-b border-surface-line">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl bg-surface-tint border border-surface-line p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary">Our product · TapCard</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-ink">More Google reviews for your shop</h2>
+              <p className="text-sm sm:text-base text-muted">
+                NFC and QR review cards for small shops. Customers tap or scan to review you, and you see and reply to
+                reviews from your Google Business Profile.
+              </p>
+            </div>
+            <Link
+              href="/tapcard"
+              className="px-6 py-3.5 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primary-dark transition-colors shrink-0"
+            >
+              See TapCard
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 bg-primary text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">

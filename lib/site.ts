@@ -3,4 +3,7 @@ export const SITE_URL = (
 ).replace(/\/+$/, '');
 
 export const PHONE = '+919828519299';
-export const waLink = (text: string) => `https://wa.me/919828519299?text=${encodeURIComponent(text)}`;
+export const waLink = (text: string, number = '919828519299') =>
+  `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+// TapCard enquiries go to their own WhatsApp number.
+export const TAPCARD_WA = '917877150691';
