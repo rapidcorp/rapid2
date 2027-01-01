@@ -26,6 +26,7 @@ export default function Footer() {
     { label: 'TapCard Review Cards', href: '/tapcard' },
     { label: 'Industries Served', href: '/industries' },
     { label: 'Contact Us', href: '/contact' },
+    { label: 'Return Policy', href: '/return-policy' },
   ];
 
   return (

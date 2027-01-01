@@ -86,6 +86,12 @@ export default async function ProductPage({ params }: Props) {
                   itemCondition: p.refurbished ? 'https://schema.org/RefurbishedCondition' : 'https://schema.org/NewCondition',
                   url,
                   seller: { '@type': 'Organization', name: 'Rapid Corp' },
+                  hasMerchantReturnPolicy: {
+                    '@type': 'MerchantReturnPolicy',
+                    applicableCountry: 'IN',
+                    returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+                    url: `${SITE_URL}/return-policy`,
+                  },
                 },
               }),
             },
@@ -173,6 +179,10 @@ export default async function ProductPage({ params }: Props) {
                 );
               })}
             </ul>
+            <p className="text-xs text-muted -mt-3">
+              All sales are final. No returns or refunds; faulty items are covered by warranty.{' '}
+              <Link href="/return-policy" className="text-primary font-semibold hover:underline">Return policy</Link>
+            </p>
 
             {p.specRows.length > 0 && (
               <div>
