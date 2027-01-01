@@ -23,3 +23,13 @@ test('TapCard WhatsApp goes to the TapCard number', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Chat with Rapid Corp on WhatsApp' })).toHaveAttribute('href', /wa\.me\/919828519299/);
 });
+
+test('Return policy page is linked from product pages and says no returns', async ({ page }) => {
+  await page.goto('/products/networking/network-switch/tp-link-omada-poe-switch-28-port-l2-plus-managed-24-ge-plus-4-sg2428p');
+  const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(ld.join('')).toContain('MerchantReturnNotPermitted');
+  await page.getByRole('link', { name: 'Return policy' }).click();
+  await expect(page).toHaveURL(/\/return-policy$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Return & Refund Policy');
+  await expect(page.getByText('all sales are final', { exact: false }).first()).toBeVisible();
+});
